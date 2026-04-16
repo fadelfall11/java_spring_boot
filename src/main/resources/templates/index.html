@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Accueil - Commerce en ligne</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+    <aside class="sidebar">
+        <a th:href="@{/}" class="sidebar-brand">Commerce en ligne</a>
+        <nav class="sidebar-nav">
+            <a th:href="@{/}" class="active">Accueil</a>
+            <a th:href="@{/produits}">Produits</a>
+            <a th:href="@{/achats}">Achats</a>
+            <a th:href="@{/ventes}">Ventes</a>
+        </nav>
+        <div class="sidebar-footer">Groupe ISI &copy;</div>
+    </aside>
+    <div class="app-wrapper">
+        <main class="main-content">
+            <div class="container">
+                <div class="hero">
+                    <h1>Commerce en ligne</h1>
+                    <p>Gérez vos produits, achats et ventes en un seul endroit.</p>
+                </div>
+                <div class="cards-grid">
+                    <a th:href="@{/produits}" class="card-link">
+                        <h2>Produits</h2>
+                        <p>Créer et gérer le catalogue produits.</p>
+                    </a>
+                    <a th:href="@{/achats}" class="card-link">
+                        <h2>Achats</h2>
+                        <p>Enregistrer les achats et mettre à jour les stocks.</p>
+                    </a>
+                    <a th:href="@{/ventes}" class="card-link">
+                        <h2>Ventes</h2>
+                        <p>Enregistrer les ventes et déduire du stock.</p>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

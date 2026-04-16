@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title th:fragment="title">Ventes - Commerce en ligne</title>
+</head>
+<body>
+    <main th:fragment="main">
+        <div class="card">
+            <h1 class="page-title">Ventes</h1>
+            <p style="margin-bottom: 1.5rem;">
+                <a th:href="@{/ventes/new}" class="btn btn-primary">Nouvelle vente</a>
+            </p>
+            <div th:if="${#lists.isEmpty(ventes)}" class="empty-state">
+                <p>Aucune vente enregistrée.</p>
+                <a th:href="@{/ventes/new}" class="btn btn-primary">Nouvelle vente</a>
+            </div>
+            <div th:if="${!#lists.isEmpty(ventes)}" class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Quantité</th>
+                            <th>Produit</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="v : ${ventes}">
+                            <td th:text="${#temporals.format(v.dateP, 'dd/MM/yyyy')}">Date</td>
+                            <td th:text="${v.quantity}">0</td>
+                            <td>
+                                <span class="badge badge-ref" th:text="${v.product != null ? v.product.ref : '-'}">-</span>
+                                <span th:text="${v.product != null ? v.product.name : ''}">Nom</span>
+                            </td>
+                            <td>
+                                <form th:action="@{/ventes/delete/{id}(id=${v.id})}" method="post" style="display:inline;">
+                                    <button type="submit" class="btn btn-danger">Supprimer</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

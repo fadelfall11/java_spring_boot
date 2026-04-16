@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="fr" th:fragment="layout(title, content)">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title th:replace="${title}">Commerce en ligne</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+    <aside class="sidebar">
+        <a th:href="@{/}" class="sidebar-brand">Commerce en ligne</a>
+        <nav class="sidebar-nav">
+            <a th:href="@{/}">Accueil</a>
+            <a th:href="@{/produits}">Produits</a>
+            <a th:href="@{/achats}">Achats</a>
+            <a th:href="@{/ventes}">Ventes</a>
+        </nav>
+        <div class="sidebar-footer">
+            <form th:action="@{/logout}" method="post" style="margin-bottom: 0.75rem;">
+                <button type="submit" class="btn btn-logout" style="width: 100%; justify-content: center; padding: 0.5rem;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 0.5rem;">
+                        <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                    </svg>
+                    Déconnexion
+                </button>
+            </form>
+            <div>Groupe ISI &copy;</div>
+        </div>
+    </aside>
+    <div class="app-wrapper">
+        <main class="main-content">
+            <div class="container">
+                <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+                <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+                <th:block th:replace="${content}"/>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

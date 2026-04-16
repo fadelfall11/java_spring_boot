@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title th:fragment="title">Achats - Commerce en ligne</title>
+</head>
+<body>
+    <main th:fragment="main">
+        <div class="card">
+            <h1 class="page-title">Achats</h1>
+            <p style="margin-bottom: 1.5rem;">
+                <a th:href="@{/achats/new}" class="btn btn-primary">Nouvel achat</a>
+            </p>
+            <div th:if="${#lists.isEmpty(achats)}" class="empty-state">
+                <p>Aucun achat enregistré.</p>
+                <a th:href="@{/achats/new}" class="btn btn-primary">Nouvel achat</a>
+            </div>
+            <div th:if="${!#lists.isEmpty(achats)}" class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Quantité</th>
+                            <th>Produit</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="a : ${achats}">
+                            <td th:text="${#temporals.format(a.dateP, 'dd/MM/yyyy')}">Date</td>
+                            <td th:text="${a.quantity}">0</td>
+                            <td>
+                                <span class="badge badge-ref" th:text="${a.product != null ? a.product.ref : '-'}">-</span>
+                                <span th:if="${a.product != null}" th:text="${a.product.name}">Nom</span>
+                            </td>
+                            <td>
+                                <form th:action="@{/achats/delete/{id}(id=${a.id})}" method="post" style="display:inline;">
+                                    <button type="submit" class="btn btn-danger">Supprimer</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
